@@ -131,6 +131,7 @@ find <hermes-home>/cron/output -type f.gz -mtime +30 -delete
 ```
 - Cron jobs write new output per run; they never read old output
 - Use `zgrep` if you need to search compressed files
+- **Environment guard:** the runtime git-repo safety guard can refuse a bulk `find … -delete` under the profile `cron/output`. Do NOT work around it. Record the cleanup as `fixes_deferred` in the journal and surface the list to the owner.
 
 ### Tier 3 — Moderate Risk (70% confidence, verify first)
 

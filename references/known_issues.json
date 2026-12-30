@@ -18,13 +18,14 @@
     "tier": 1
   },
   "oc_cron_disabled_transient": {
-    "auto_fix": "platform.scheduling.enable({job_id})",
+    "auto_fix": "none -- report only (user_gated). A paused or disabled job is the owner's pause: never enable, resume or run it.",
     "description": "Cron job transiently disabled, likely from a failed run or timeout",
     "match_patterns": ["job.*disabled", "enabled.*false"],
-    "reversibility": "platform.scheduling.disable({job_id})",
+    "reversibility": "n/a (no action taken)",
     "source": "cron_log",
     "technology_context": "Node.js launchd cron scheduler",
-    "tier": 1
+    "tier": 1,
+    "user_gated": true
   },
   "oc_cron_stuck_missed": {
     "auto_fix": "platform.scheduling.run({job_id})",

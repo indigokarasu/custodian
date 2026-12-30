@@ -30,7 +30,7 @@ All Tier 1 fixes defined in `references/known_issues.json`. Read at start of eve
 
 | Fingerprint | Fix |
 |---|---|
-| `oc_cron_disabled_transient` | Re-enable cron job |
+| `oc_cron_disabled_transient` | **Report only (user_gated).** Never re-enable or resume a paused or disabled job: pause state belongs to the owner. |
 | `oc_cron_stuck_missed` | Force-run missed job |
 | `oc_cron_no_agent_mismatch` | Remove and re-create the cron job (resets scheduler internal state; see `references/cron-no-agent-mismatch.md`) |
 | `oc_journal_dir_missing` | Create directory |
@@ -54,8 +54,8 @@ All Tier 1 fixes defined in `references/known_issues.json`. Read at start of eve
 | `oc_vision_model_incompatible` | Set `auxiliary.vision.provider` from `auto` to the explicit provider that hosts the vision model (e.g., `openrouter`) |
 | `oc_http_401_nous_api_key` | Set `auxiliary.{task}.provider: openrouter` in config.yaml (bypass expired Nous credential) |
 | `oc_google_oauth_refresh_400` | Google OAuth tokens are managed by the MCP server and the central `google_auth.py` helper. If tokens fail, re-authorize via `python3 <hermes-home>/skills/infrastructure/google-workspace-auth/scripts/google_oauth_init.py` — do NOT look for a `refresh_google_tokens.py` script (it does not exist). |
-| `oc_cron_next_run_at_none` | Pause and resume the job via `hermes cron pause <id>` then `hermes cron resume <id>` to force scheduler recalculation |
-| `oc_cron_stale_empty_error` | Pause and resume the job via `hermes cron pause <id>` then `hermes cron resume <id>`. Triggered when `status=error` but `last_error` is empty/null and `consecutive_failures=0` — indicates a stale error state from a previous transient failure. |
+| `oc_cron_next_run_at_none` | Pause and resume the job via `hermes cron pause <id>` then `hermes cron resume <id>` to force scheduler recalculation. Never for a job the owner paused (resume would re-open it). |
+| `oc_cron_stale_empty_error` | Pause and resume the job via `hermes cron pause <id>` then `hermes cron resume <id>`. Triggered when `status=error` but `last_error` is empty/null and `consecutive_failures=0` — indicates a stale error state from a previous transient failure. Never for a job the owner paused. |
 | `oc_kanban_dispatcher_stuck` | Kanban dispatcher reports "ready queue non-empty for N consecutive ticks but 0 workers spawned". Correlated with gateway mass-restarts. Tier 2 — monitor, investigate if >=15 ticks. See `references/kanban-dispatcher-stuck-pattern.md`. |
 
 **Confidence-promoted fixes:** Additional fingerprints may be auto-fixed based on the confidence model. These are tracked in `fix_effectiveness.jsonl` with `recommended_tier: 1` and applied during the repair pass.
